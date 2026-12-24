@@ -19,7 +19,7 @@
 
 O Pegasus OS é um sistema operacional de desktop em desenvolvimento, planejado
 para executar o KDE Plasma sobre o kernel x86-64 em Rust do CarlIO OS. O kernel
-é desenvolvido no projeto irmão `../carlio-os`; este repositório reúne a
+é obtido em `dependencies/carlio-os`; este repositório reúne a
 composição do produto, a userland, a sessão gráfica, as imagens e o instalador.
 
 ## Estado do projeto
@@ -80,6 +80,8 @@ privadas de tráfego do GitHub. [Abrir o painel de acessos](https://hits.sh/gith
 - `SECURITY.md`: política de reporte de vulnerabilidades.
 - `CODE_OF_CONDUCT.md`: regras de convivência da comunidade.
 - `CONTRIBUTING.md`: orientações para contribuições.
+- `dependencies.lock` e `docs/dependencies.md`: revisão Git pinada do CarlIO OS e instruções para obtê-la.
+- `scripts/bootstrap-dependencies.sh`: prepara o checkout local da dependência Git.
 - `profiles/arch-kde/`: manifesto e preparação inicial de uma rootfs Arch com KDE.
 - `docs/kde-runtime-gates.md`: interfaces necessárias e bloqueios conhecidos no CarlIO OS.
 
@@ -97,6 +99,14 @@ O kernel e seus contratos permanecem no repositório CarlIO OS. Consulte os
 documentos deste projeto e os contratos atuais do Patmos antes de implementar
 integrações. Não use discos com dados reais durante testes de instalação ou
 armazenamento.
+
+## Dependência Git
+
+Após clonar este repositório, execute `./scripts/bootstrap-dependencies.sh`
+para obter a revisão do CarlIO OS registrada em `dependencies.lock`. O
+submódulo Git convencional não é compatível porque este repositório usa objetos
+SHA-256 e o CarlIO OS usa SHA-1; o checkout pinado mantém a revisão reproduzível.
+Veja [`docs/dependencies.md`](docs/dependencies.md) para detalhes.
 
 ## Segurança e participação
 

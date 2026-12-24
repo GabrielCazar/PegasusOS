@@ -7,8 +7,9 @@ pelas assinaturas do repositório oficial.
 
 ## Preparar a rootfs
 
-Em um host Arch Linux com `arch-install-scripts` e namespaces de usuário
-habilitados, execute como usuário comum:
+Após obter a dependência com `./scripts/bootstrap-dependencies.sh`, em um host
+Arch Linux com `arch-install-scripts` e namespaces de usuário habilitados,
+execute como usuário comum:
 
 ```sh
 ./profiles/arch-kde/build-rootfs.sh AAAA/MM/DD

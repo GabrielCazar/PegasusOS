@@ -4,8 +4,9 @@
 
 1. Leia [OBJECTIVE.md](OBJECTIVE.md), [ROADMAP.md](ROADMAP.md),
    [SECURITY.md](SECURITY.md) e [CODE_OF_CONDUCT.md](CODE_OF_CONDUCT.md).
-2. Para mudanças que cruzem o kernel, confira o contrato e a revisão atual em
-   `../carlio-os` e registre a interface consumida.
+2. Execute `./scripts/bootstrap-dependencies.sh`. Para mudanças que cruzem o
+   kernel, confira o contrato e a revisão pinada em `dependencies/carlio-os` e
+   registre a interface consumida.
 3. Descreva o problema, o comportamento esperado e os limites da mudança.
 4. Não inclua segredos, dados pessoais, imagens de discos reais ou artefatos
    gerados sem necessidade.

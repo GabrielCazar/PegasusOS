@@ -28,7 +28,7 @@ done
 
 script_dir=$(cd -- "$(dirname -- "${BASH_SOURCE[0]}")" && pwd -P)
 project_root=$(cd -- "$script_dir/../.." && pwd -P)
-kernel_dir="$project_root/../carlio-os"
+kernel_dir="$project_root/dependencies/carlio-os"
 packages_file="$script_dir/packages.txt"
 [[ -f $packages_file ]] || fail "manifesto de pacotes ausente: $packages_file"
 git -C "$kernel_dir" rev-parse --show-toplevel >/dev/null 2>&1 \

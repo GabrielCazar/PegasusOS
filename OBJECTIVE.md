@@ -4,7 +4,8 @@
 
 Desenvolver um sistema operacional de desktop chamado Pegasus OS, com KDE
 Plasma como ambiente gráfico e o kernel x86-64 em Rust do CarlIO OS como base.
-O kernel é desenvolvido em `../carlio-os`, componente irmão deste projeto.
+O kernel é desenvolvido no repositório CarlIO OS e obtido em
+`dependencies/carlio-os` pela revisão declarada em `dependencies.lock`.
 Pegasus OS cuidará da composição do sistema de produto e da integração da
 userland e do desktop com esse kernel.
 
@@ -26,8 +27,7 @@ userland e do desktop com esse kernel.
 
 Este documento registra a direção inicial do projeto, não suporte existente.
 O estado atual de compatibilidade e validação deve ser confirmado nos
-relatórios do CarlIO OS e nas evidências específicas deste projeto. O checkout
-usa atualmente o nome `../carlio-os`; não há diretório `../carlio_os`.
+relatórios do CarlIO OS e nas evidências específicas deste projeto.
 
 ## Decisões pendentes
 
