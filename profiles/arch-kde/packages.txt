@@ -1,0 +1,27 @@
+# Perfil inicial para preparar uma rootfs Arch x86_64 com KDE Plasma.
+# Não representa compatibilidade nem suporte validado no CarlIO OS.
+filesystem
+glibc
+bash
+coreutils
+zsh
+pacman
+archlinux-keyring
+tzdata
+plasma-desktop
+plasma-workspace
+kwin
+sddm
+xorg-server
+xorg-xwayland
+mesa
+libinput
+dbus
+polkit
+elogind
+pipewire
+wireplumber
+xdg-desktop-portal
+xdg-desktop-portal-kde
+networkmanager
+ttf-dejavu
