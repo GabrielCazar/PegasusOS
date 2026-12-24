@@ -1,0 +1,35 @@
+name: Relato de erro
+description: Informe um comportamento incorreto com evidências reproduzíveis
+title: "bug: "
+labels: [bug]
+body:
+  - type: textarea
+    id: summary
+    attributes:
+      label: Resumo
+      description: O que ocorreu?
+    validations: {required: true}
+  - type: textarea
+    id: reproduce
+    attributes:
+      label: Passos para reproduzir
+      value: |
+        1.
+        2.
+        3.
+    validations: {required: true}
+  - type: textarea
+    id: expected
+    attributes: {label: Resultado esperado}
+    validations: {required: true}
+  - type: textarea
+    id: actual
+    attributes: {label: Resultado observado, render: markdown}
+    validations: {required: true}
+  - type: input
+    id: revision
+    attributes: {label: Revisão, description: SHA, tag ou versão}
+    validations: {required: true}
+  - type: textarea
+    id: evidence
+    attributes: {label: Logs e ambiente, description: Remova segredos e dados pessoais.}

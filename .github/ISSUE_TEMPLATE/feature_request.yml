@@ -1,0 +1,17 @@
+name: Proposta de melhoria
+description: Proponha uma mudança com motivação, contratos e critérios de aceite
+title: "enhancement: "
+labels: [enhancement]
+body:
+  - type: textarea
+    id: problem
+    attributes: {label: Problema e motivação}
+    validations: {required: true}
+  - type: textarea
+    id: proposal
+    attributes: {label: Comportamento proposto, description: Inclua contratos, compatibilidade e impacto de segurança.}
+    validations: {required: true}
+  - type: textarea
+    id: acceptance
+    attributes: {label: Critérios de aceite, description: Liste evidências e cenários de falha.}
+    validations: {required: true}
