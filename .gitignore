@@ -20,21 +20,35 @@ rustc-ice-*.txt
 /dependencies/carlio-os/
 
 # Instruções e configurações locais para agentes de IA; não versionar.
+AGENT*.md
 AGENTS*.md
+AIDER.md
+AMAZONQ.md
+CLINE.md
 CLAUDE.md
 CLAUDE.local.md
+CONTINUE.md
+CURSOR.md
 GEMINI.md
 CODEX.md
 COPILOT.md
+GOOSE.md
+KIRO.md
 JULES.md
+OPENCODE.md
 QWEN.md
+ROO.md
+WINDSURF.md
 copilot-instructions.md
+*.instructions.md
+*.prompt.md
 .aider*
 .clinerules
 .cursorrules
 .goosehints
 .windsurfrules
 .amazonq/rules/
+.agents/
 .claude/
 .clinerules/
 .codex/
@@ -45,9 +59,13 @@ copilot-instructions.md
 .opencode/
 .roo/
 .windsurf/
+.github/chatmodes/
 .github/agents/
 .github/instructions/
 .github/prompts/
+.github/skills/
+.vscode/instructions/
+.vscode/prompts/
 
 # RustRover
 #  JetBrains specific template is maintained in a separate JetBrains.gitignore that can
