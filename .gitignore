@@ -19,6 +19,36 @@ rustc-ice-*.txt
 # Git dependency checkout (SHA-1 repository, pinned by dependencies.lock)
 /dependencies/carlio-os/
 
+# Instruções e configurações locais para agentes de IA; não versionar.
+AGENTS*.md
+CLAUDE.md
+CLAUDE.local.md
+GEMINI.md
+CODEX.md
+COPILOT.md
+JULES.md
+QWEN.md
+copilot-instructions.md
+.aider*
+.clinerules
+.cursorrules
+.goosehints
+.windsurfrules
+.amazonq/rules/
+.claude/
+.clinerules/
+.codex/
+.continue/
+.cursor/
+.gemini/
+.kiro/steering/
+.opencode/
+.roo/
+.windsurf/
+.github/agents/
+.github/instructions/
+.github/prompts/
+
 # RustRover
 #  JetBrains specific template is maintained in a separate JetBrains.gitignore that can
 #  be found at https://github.com/github/gitignore/blob/main/Global/JetBrains.gitignore
