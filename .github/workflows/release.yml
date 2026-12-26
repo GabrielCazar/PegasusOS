@@ -1,0 +1,43 @@
+name: Empacotar fontes do Pegasus OS
+
+on:
+  push:
+    tags: ['v*']
+
+permissions:
+  contents: write
+
+concurrency:
+  group: pegasus-os-release-${{ github.ref }}
+  cancel-in-progress: false
+
+jobs:
+  source-package:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@de0fac2e4500dabe0009e67214ff5f5447ce83dd # v6.0.2
+        with:
+          persist-credentials: false
+      - name: Criar pacote-fonte e proveniência
+        env:
+          VERSION: ${{ github.ref_name }}
+        run: |
+          archive="pegasus-os-${VERSION}-source.tar.gz"
+          git archive --format=tar --prefix="pegasus-os-${VERSION}/" "$GITHUB_SHA" \
+            | gzip -n > "$archive"
+          sha256sum "$archive" > SHA256SUMS
+          {
+            printf 'project=pegasus-os\n'
+            printf 'version=%s\n' "$VERSION"
+            printf 'commit=%s\n' "$GITHUB_SHA"
+            printf 'artifact=%s\n' "$archive"
+            cat dependencies.lock
+            printf 'product-image=not-packaged; PGO-3 through PGO-5 remain open\n'
+          } > RELEASE-MANIFEST.txt
+      - name: Criar GitHub Release de fontes
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          gh release create "$GITHUB_REF_NAME" \
+            "pegasus-os-${GITHUB_REF_NAME}-source.tar.gz" SHA256SUMS RELEASE-MANIFEST.txt \
+            --title "Pegasus OS ${GITHUB_REF_NAME} — fontes" --generate-notes
