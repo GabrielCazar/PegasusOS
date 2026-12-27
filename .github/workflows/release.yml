@@ -18,6 +18,18 @@ jobs:
       - uses: actions/checkout@de0fac2e4500dabe0009e67214ff5f5447ce83dd # v6.0.2
         with:
           persist-credentials: false
+      - name: Validar tag RC ou stable
+        run: |
+          [[ "$GITHUB_REF_NAME" =~ ^v(0|[1-9][0-9]*)\.(0|[1-9][0-9]*)\.(0|[1-9][0-9]*)(-rc\.[1-9][0-9]*)?$ ]]
+      - name: Exigir ficha aprovada para release estável
+        if: ${{ !contains(github.ref_name, '-rc.') }}
+        run: |
+          ficha="docs/releases/${GITHUB_REF_NAME#v}.md"
+          test -f "$ficha"
+          if ! grep -Fxq 'release_readiness: approved' "$ficha" || grep -nE '^- \[ \]' "$ficha"; then
+            echo "A ficha $ficha não foi aprovada ou contém critérios pendentes." >&2
+            exit 1
+          fi
       - name: Criar pacote-fonte e proveniência
         env:
           VERSION: ${{ github.ref_name }}
@@ -38,6 +50,8 @@ jobs:
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
+          release_flags=()
+          if [[ "$GITHUB_REF_NAME" == *-rc.* ]]; then release_flags+=(--prerelease); fi
           gh release create "$GITHUB_REF_NAME" \
             "pegasus-os-${GITHUB_REF_NAME}-source.tar.gz" SHA256SUMS RELEASE-MANIFEST.txt \
-            --title "Pegasus OS ${GITHUB_REF_NAME} — fontes" --generate-notes
+            --title "Pegasus OS ${GITHUB_REF_NAME} — fontes" --generate-notes "${release_flags[@]}"
