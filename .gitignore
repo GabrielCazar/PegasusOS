@@ -16,8 +16,8 @@ target
 # rustc will dump stack traces when hitting an internal compiler error to PWD
 rustc-ice-*.txt
 
-# Git dependency checkout (SHA-1 repository, pinned by dependencies.lock)
-/dependencies/carlio-os/
+# Local dependency checkouts (may contain private source; pins live in lockfiles)
+/dependencies/
 
 # Instruções e configurações locais para agentes de IA; não versionar.
 AGENT*.md
